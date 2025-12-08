@@ -1,14 +1,16 @@
 "use client";
 
-import generateUsername from "@/lib/action/username.action";
+import { generateUsername } from "@/lib";
 import { client } from "@/lib/client";
 import { useMutation } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "chat_username";
 
 export default function Home() {
 	const [username, setUsername] = useState("");
+	const router = useRouter();
 
 	// Set username from localStorage
 	useEffect(() => {
@@ -32,6 +34,10 @@ export default function Home() {
 	const { mutate: createRoom } = useMutation({
 		mutationFn: async () => {
 			const res = await client.room.create.post();
+
+			if (res.status === 200) {
+				router.push(`/room/${res.data?.roomId}`);
+			}
 		},
 	});
 
