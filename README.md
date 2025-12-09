@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<!-- Banner placeholder -->
+<p align="center">
+  <!-- Add your banner image here -->
+  <img src="public/github-header-banner.png" alt="Realtime Chat App Banner" />
+</p>
 
-## Getting Started
+<h1 align="center">Realtime Chat</h1>
 
-First, run the development server:
+<p align="center">v
+  A private, self-destructing realtime chat application built with Next.js and TypeScript.
+</p>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+<p align="center">
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+  <!-- Core -->
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/TypeScript-1F4E8C?style=flat-square&logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8" />
+  <img src="https://img.shields.io/badge/TanStack_React_Query-202020?style=flat-square&logo=reactquery&logoColor=FF4154" />
 
-## Learn More
+<br />
 
-To learn more about Next.js, take a look at the following resources:
+  <!-- Runtime / Backend -->
+  <img src="https://img.shields.io/badge/Bun-151515?style=flat-square&logo=bun&logoColor=FFFFFF" />
+   <img src="https://img.shields.io/badge/Zod-024059?style=flat-square&logo=zod&logoColor=white" />
+   <img src="https://img.shields.io/badge/Upstash_Redis-004939?style=flat-square&logo=redis&logoColor=white" />
+  <img src="https://img.shields.io/badge/Elysia-222222?style=flat-square" />
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+<br />
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+  <!-- Data / Realtime / Utils -->
 
-## Deploy on Vercel
+  <img src="https://img.shields.io/badge/nanoid-202020?style=flat-square" />
+  <img src="https://img.shields.io/badge/date--fns-023047?style=flat-square" />
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+</p>
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Features
+
+-   Realtime messaging using Upstash Realtime channels.
+-   Persistent message storage with Upstash Redis.
+-   Type‑safe APIs with Elysia, Elysia/eden, TypeScript, and Zod.
+-   Optimistic UI updates and caching via TanStack React Query.
+-   Responsive UI styled with Tailwind CSS.
+-   Human‑friendly timestamps using date‑fns.
+-   Collision‑resistant ids generated with nanoid.
+-   Fast dev experience powered by Bun.
+
+---
+
+## Architecture Overview
+
+**Frontend**
+
+-   Next.js (App Router) with TypeScript.
+-   Tailwind CSS for styling and layout.
+-   TanStack React Query for data fetching, caching, and background updates.
+
+**Backend / API**
+
+-   Elysia for defining HTTP endpoints and business logic.
+-   Elysia/eden for a fully type‑safe client consumed by the frontend.
+
+**Data & Realtime**
+
+-   Upstash Redis as the primary data store for messages and conversations.
+-   Upstash Realtime for pub/sub based realtime communication.
+
+**Shared Utilities**
+
+-   Zod for schema validation and shared types.
+-   nanoid for id generation.
+-   date‑fns for date/time formatting.
+
+---
+
+### Prerequisites
+
+-   Bun installed.
+-   Upstash Redis and Upstash Realtime instances.
+-   Node.js‑compatible environment (for Next.js tooling).
+
+## Project Structure
+
+├── public/ # Static assets
+├── src/
+│ ├── app/ # Next.js routes / UI
+│ │ ├── api/ # Elysia server, routes, eden setup
+│ │ ├── room/ # Dynamically created app rooms for every unique chat room
+│ │ ├── layout.tsx/ # App layout
+│ │ └── page.tsx/ # Home page
+│ ├── lib/ # Zod schemas, helpers (nanoid, date‑fns, etc.)
+│ ├── hooks/ # React Query hooks and related logic
+│ ├── constants/ # Constant values used across the app
+│ └── components/ # Reusable UI components
+├── proxy.ts # Middleware
+├── .env # Environment Variables
+├── package.json
+└── README.md
