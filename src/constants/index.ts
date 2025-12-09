@@ -12,4 +12,6 @@ const ANIMALS = [
 	"komodo",
 ];
 
-export { ANIMALS };
+const STORAGE_KEY = "chat_username";
+
+export { ANIMALS, STORAGE_KEY };
